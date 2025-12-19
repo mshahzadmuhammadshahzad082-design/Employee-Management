@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --primary: 13, 178, 154;
+        --primary-foreground: 255, 255, 255;
+        --background: 248, 250, 252;
+        --foreground: 15, 23, 42;
+        --card: 255, 255, 255;
+        --card-foreground: 15, 23, 42;
+        --border: 226, 232, 240;
+        --input: 226, 232, 240;
+        --ring: 13, 178, 154;
+        --radius: 1rem;
+        --muted: 241, 245, 249;
+        --muted-foreground: 100, 116, 139;
+        --accent: 240, 253, 250;
+        --accent-foreground: 13, 178, 154;
+    }
+
+    .dark {
+        --background: 15, 23, 42;
+        --foreground: 248, 250, 252;
+        --card: 30, 41, 59;
+        --card-foreground: 241, 245, 249;
+        --border: 51, 65, 85;
+        --input: 30, 41, 59;
+        --muted: 30, 41, 59;
+        --muted-foreground: 148, 163, 184;
+        --accent: 13, 178, 154;
+        --accent-foreground: 255, 255, 255;
+    }
+
+    html {
+        font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-[rgb(var(--background))] text-[rgb(var(--foreground))] transition-colors duration-300 overflow-x-hidden;
+        background-image:
+            radial-gradient(at 0% 0%, rgba(13, 178, 154, 0.05) 0px, transparent 50%),
+            radial-gradient(at 100% 100%, rgba(13, 178, 154, 0.05) 0px, transparent 50%);
+        background-attachment: fixed;
+    }
+}
+
+@layer components {
+    .glass-card {
+        @apply bg-[rgb(var(--card))]/80 backdrop-blur-xl border border-[rgb(var(--border))] shadow-[0_20px_50px_rgba(0, 0, 0, 0.05)];
+    }
+
+    .sidebar-link {
+        @apply flex items-center px-4 py-3 text-slate-500 dark:text-slate-400 rounded-2xl transition-all duration-200 hover:bg-teal-50 dark:hover:bg-teal-900/20 hover:text-[#0DB29A] active:scale-95 font-medium;
+    }
+
+    .sidebar-link-active {
+        @apply bg-teal-50 dark:bg-teal-900/20 text-[#0DB29A] font-bold shadow-sm border border-teal-100/50 dark:border-teal-900/50;
+    }
+
+    .stat-card {
+        @apply p-8 bg-[rgb(var(--card))] rounded-[2rem] border border-[rgb(var(--border))] shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-1;
+    }
+
+    .btn-primary {
+        @apply px-6 py-2.5 bg-[#0DB29A] text-white rounded-xl font-bold transition-all duration-200 hover:bg-[#0C9F89] active:scale-95 shadow-lg shadow-teal-500/20;
+    }
+
+    .input-field {
+        @apply w-full px-4 py-3 bg-[rgb(var(--card))] border border-[rgb(var(--border))] rounded-2xl focus:outline-none focus:ring-4 focus:ring-teal-500/10 focus:border-[#0DB29A] transition-all duration-200 font-medium;
+    }
+}
+
+/* Custom Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-shake {
+    animation: shake 0.4s cubic-bezier(.36, .07, .19, .97) both;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-slate-200 rounded-full hover:bg-slate-300 transition-colors;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    @apply bg-slate-700 hover:bg-slate-600 transition-colors;
+}
